@@ -1,0 +1,1230 @@
+\xEF\xBB\xBF<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פורטל עזרי הדרכה - חטיבת תוה"ד | כבאות והצלה לישראל</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            /* Original Variables */
+            --primary-red: #d32f2f;
+            --primary-dark: #b71c1c;
+            --accent-orange: #ff6f00;
+            --dark-bg: #1c1c1c;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-light: #666666;
+            --bg-light: #f4f6f8;
+            
+            /* New Variables for Dark Mode */
+            --header-bg-gradient: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-red) 100%);
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Dark Mode Definitions */
+        body.dark-mode {
+            --bg-light: #121212; /* Carbon Black */
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-light: #aaaaaa;
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.5);
+            --shadow-hover: 0 15px 35px rgba(211, 47, 47, 0.2); /* Red glow */
+        }
+
+        body.dark-mode .filter-bar, 
+        body.dark-mode .stat-card,
+        body.dark-mode footer {
+            background-color: var(--card-bg);
+            border-color: #333;
+        }
+
+        body.dark-mode .search-box input,
+        body.dark-mode .filter-select select {
+            background-color: #2c2c2c;
+            border-color: #444;
+            color: white;
+        }
+
+        body.dark-mode .card-title {
+            color: #ffffff;
+        }
+
+        body.dark-mode .item-card-front {
+            background: var(--card-bg);
+        }
+        
+        body.dark-mode .item-card-back {
+            background: #252525;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--header-bg-gradient);
+            color: white;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Feature: Dark Mode Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Heebo', sans-serif;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(0,0,0,0.5);
+            transform: scale(1.05);
+        }
+
+        .logo-area h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo-area p {
+            margin: 5px 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .header-stats {
+            text-align: left;
+            background: rgba(0,0,0,0.2);
+            padding: 15px 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-stats span {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .header-stats strong {
+            font-size: 2.2rem;
+            color: var(--accent-orange);
+            display: block;
+            line-height: 1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Feature: Stories System */
+        .stories-container {
+            margin-top: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px;
+            scrollbar-width: none; /* Firefox */
+        }
+        .stories-container::-webkit-scrollbar { display: none; }
+
+        .story-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            min-width: 80px;
+            transition: transform 0.2s;
+        }
+        
+        .story-item:hover { transform: translateY(-3px); }
+
+        .story-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            position: relative;
+        }
+
+        /* Pulsing animation for new stories */
+        .story-circle.new::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 50%;
+            border: 2px solid #ff6f00;
+            opacity: 0;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .story-img-holder {
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            border: 2px solid var(--bg-light);
+        }
+
+        .story-title {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            text-align: center;
+            max-width: 80px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+
+        /* Statistics Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-card h3::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background: var(--bg-light);
+            border-radius: 2px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 220px;
+            width: 100%;
+        }
+
+        /* Search & Filter Bar */
+        .filter-bar {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: background-color 0.3s;
+        }
+
+        .search-box {
+            flex: 2;
+            position: relative;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 15px 14px 50px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-family: 'Heebo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-sizing: border-box;
+            background-color: white;
+            color: var(--text-main);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-red);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-select select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-family: 'Heebo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: white;
+            transition: all 0.3s;
+            color: var(--text-main);
+        }
+
+        .filter-select select:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+
+        /* Data Grid Styles */
+        .results-info {
+            margin-bottom: 20px;
+            padding: 0 10px;
+            color: var(--text-light);
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* Feature: Smart Cards (Flip Effect) 
+           Restructured for 3D Transform
+        */
+        .item-card-scene {
+            perspective: 1000px;
+            height: 320px; /* Fixed height for consistency in flip */
+        }
+
+        .item-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: right;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .item-card-scene:hover .item-card-inner {
+            transform: rotateY(180deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Front and Back common styles */
+        .item-card-front, .item-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border-top: 5px solid var(--primary-red);
+        }
+
+        /* Front Specifics */
+        .item-card-front {
+            background: var(--card-bg);
+        }
+
+        /* Back Specifics */
+        .item-card-back {
+            background-color: #fcfcfc;
+            transform: rotateY(180deg);
+            border-top: 5px solid var(--accent-orange);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Feature: Gamification - Star & Heat */
+        .card-favorite {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            cursor: pointer;
+            color: #ddd;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .card-favorite:hover, .card-favorite.active {
+            color: #FFD700;
+        }
+
+        .card-heat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+            background: rgba(255, 111, 0, 0.1);
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-red);
+            background: rgba(211, 47, 47, 0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .card-subtag {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 0 0 20px 0;
+            line-height: 1.3;
+            color: var(--text-main); /* Changed to var */
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .card-type-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card-type-row i {
+            color: var(--accent-orange);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Back Content Styles */
+        .preview-list {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .preview-list li {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            position: relative;
+            padding-right: 20px;
+        }
+        .preview-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Link Button */
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--text-main); /* Changed to text-main to adapt to dark mode */
+            color: white !important; /* Force white text */
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .card-link:hover {
+            background-color: var(--accent-orange);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 60px;
+            border-top: 1px solid #e0e0e0;
+            background-color: white;
+            transition: background-color 0.3s;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .header-stats {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+            .logo-area h1 {
+                font-size: 2.2rem;
+            }
+            .filter-bar {
+                padding: 15px;
+                gap: 10px;
+            }
+            .theme-toggle {
+                top: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Registration Gate Modal - MUST register before using the portal -->
+    <div id="registrationGate" style="display:flex; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999; justify-content:center; align-items:center; backdrop-filter: blur(8px);">
+        <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 45px 40px; border-radius: 20px; max-width: 90%; width: 500px; text-align: center; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.4); border-top: 5px solid #d32f2f;">
+            <div style="font-size: 3.5rem; margin-bottom: 15px;">🔐</div>
+            <h2 style="margin-top:0; font-family:'Heebo',sans-serif; color:#333; font-size: 1.8rem;">נדרש רישום מוקדם</h2>
+            <p style="color: #555; font-family:'Heebo',sans-serif; font-size: 1.05rem; line-height: 1.7; margin-bottom: 10px;">
+                לפני השימוש בפורטל עזרי ההדרכה, יש להירשם ולהתחבר למערכת 
+                <strong style="color:#d32f2f;">VIDM</strong> 
+                של כבאות והצלה לישראל.
+            </p>
+            <p style="color: #888; font-family:'Heebo',sans-serif; font-size: 0.85rem; margin-bottom: 25px;">
+                ללא רישום, לא ניתן יהיה לגשת לתכני ההדרכה ולקישורים במערכת.
+            </p>
+            <a href="https://vidm.102.gov.il/SAAS/auth/login?dest=https://vidm.102.gov.il/SAAS/API/1.0/GET/apps/launch/app/8a3e8290-90f2-4869-b1df-982bf7576819" 
+               target="_blank" 
+               style="display:inline-flex; align-items:center; justify-content:center; gap:10px; background: linear-gradient(135deg, #d32f2f, #b71c1c); color: white; text-decoration: none; padding: 16px 35px; border-radius: 12px; font-family:'Heebo',sans-serif; font-weight: 700; font-size: 1.15rem; box-shadow: 0 6px 20px rgba(211,47,47,0.4); transition: all 0.3s; margin-bottom: 15px;">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                הרשמה / התחברות למערכת VIDM
+            </a>
+            <br>
+            <button onclick="document.getElementById('registrationGate').style.display='none'" 
+                    style="background: none; border: 2px solid #ddd; color: #888; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-family:'Heebo',sans-serif; font-size: 0.9rem; margin-top: 10px; transition: all 0.3s;"
+                    onmouseover="this.style.borderColor='#d32f2f'; this.style.color='#d32f2f';"
+                    onmouseout="this.style.borderColor='#ddd'; this.style.color='#888';">
+                כבר נרשמתי - המשך לפורטל
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+            <span>מצב לילה</span>
+        </button>
+        <a href="https://vidm.102.gov.il/SAAS/auth/login?dest=https://vidm.102.gov.il/SAAS/API/1.0/GET/apps/launch/app/8a3e8290-90f2-4869-b1df-982bf7576819" 
+           target="_blank" 
+           class="theme-toggle" 
+           style="left: auto; right: 20px; text-decoration: none; color: white; background: rgba(211,47,47,0.7); border-color: rgba(255,255,255,0.3);"
+           onmouseover="this.style.background='rgba(211,47,47,0.9)'; this.style.transform='scale(1.05)';"
+           onmouseout="this.style.background='rgba(211,47,47,0.7)'; this.style.transform='scale(1)';">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>התחברות VIDM</span>
+        </a>
+        <div class="header-content">
+            <div class="logo-area">
+                <h1><i class="fa-solid fa-fire-extinguisher"></i> פורטל תוה"ד</h1>
+                <p>מערכת ניהול ידע ועזרי הדרכה - כבאות והצלה לישראל</p>
+            </div>
+    
+            <div class="header-stats">
+                <span>סה"כ עזרי הדרכה במערכת</span>
+                <strong id="total-count">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h4 style="margin-bottom: 5px; color: var(--text-light);"><i class="fa-regular fa-star"></i> חדש בפורטל (Stories)</h4>
+        <div class="stories-container" id="storiesContainer">
+            </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3><i class="fa-solid fa-chart-pie"></i> פילוח לפי תחום</h3>
+                <div class="chart-container">
+                    <canvas id="domainChart"></canvas>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fa-solid fa-layer-group"></i> פילוח לפי סוג עזר</h3>
+                <div class="chart-container">
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fa-solid fa-star"></i> תחומים מובילים</h3>
+                <div class="chart-container">
+                    <canvas id="topTopicsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="חפש נושא, תחום או סוג עזר הדרכה...">
+                <i class="fa-solid fa-search"></i>
+            </div>
+            <div class="filter-select">
+                <select id="domainFilter">
+                    <option value="">כל התחומים</option>
+                </select>
+            </div>
+            <div class="filter-select">
+                <select id="typeFilter">
+                    <option value="">כל סוגי העזרים</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <span>מציג <b id="display-count">0</b> עזרים</span>
+            <span id="last-update" style="font-size: 0.8rem; opacity: 0.7;">עודכן לאחרונה: ינואר 2026</span>
+        </div>
+
+        <div class="cards-grid" id="cardsContainer"></div>
+    </div>
+
+    <footer>
+        <p>© 2026 חטיבת תורה והדרכה | פותח עבור כבאות והצלה לישראל</p>
+        <div style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">
+            מקצועיות • מבצעיות • אומץ לב
+        </div>
+        <div style="margin-top: 15px;">
+            <a href="https://vidm.102.gov.il/SAAS/auth/login?dest=https://vidm.102.gov.il/SAAS/API/1.0/GET/apps/launch/app/8a3e8290-90f2-4869-b1df-982bf7576819" 
+               target="_blank" 
+               style="color: var(--primary-red); text-decoration: none; font-size: 0.85rem; font-weight: 700; font-family:'Heebo',sans-serif;">
+                <i class="fa-solid fa-right-to-bracket"></i> 
+                הרשמה / התחברות למערכת VIDM - נדרש לשימוש בפורטל
+            </a>
+        </div>
+    </footer>
+
+    <div id="storyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background: white; padding: 30px; border-radius: 15px; max-width: 90%; width: 400px; text-align: center; position: relative;">
+            <button onclick="document.getElementById('storyModal').style.display='none'" style="position: absolute; top:10px; left:10px; border:none; background:none; font-size: 1.5rem; cursor:pointer;">&times;</button>
+            <div style="font-size: 3rem; color: #ff6f00; margin-bottom: 20px;"><i class="fa-solid fa-bolt"></i></div>
+            <h2 id="modalTitle" style="margin-top:0;">כותרת</h2>
+            <p id="modalSub" style="color: #666;">תת כותרת</p>
+            <p>העזר החדש זמין כעת לצפייה ישירה.</p>
+            <button onclick="document.getElementById('storyModal').style.display='none'" style="background: #d32f2f; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: 'Heebo';">סגור</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Initialization
+        const rawData = [
+            {domain: "חומרים מסוכנים", sub: "אגירת אנרגיה", topic: "מבוא לסוללת ליתיום יון", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8980"},
+            {domain: "חומרים מסוכנים", sub: "אגירת אנרגיה", topic: "מענה באירוע במעורבות מתקן אגירת אנרגיה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8982"},
+            {domain: "חומרים מסוכנים", sub: "אגירת אנרגיה", topic: "מענה באירוע שריפה במעורבות אמצעי קטן עם סוללות ליתיום יון", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8981"},
+            {domain: "חומרים מסוכנים", sub: "אגירת אנרגיה", topic: "תרגיל שולחני מונחה במתקן אגירת אנרגיה", type: "מש\"מ", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9001"},
+            {domain: "חומרים מסוכנים", sub: "אגירת אנרגיה", topic: "מבחן ידע בנושא אגירת אנרגיה", type: "מבחן ידע דיגיטלי", link: "https://forms.gle/YJtf1MzZSwDHzedz7"},
+            {domain: "חומרים מסוכנים", sub: "אסבסט", topic: "כרטיס דיגיטלי בנושא אסבסט", type: "כרטיס מידע דיגיטלי", link: "https://fireup.102.gov.il/mod/resource/view.php?id=6511"},
+            {domain: "חומרים מסוכנים", sub: "אפליקציות מידע בתחום החומ\"ס", topic: "אפליקצית חומ\"ס לטלפון החכם", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9421"},
+            {domain: "חומרים מסוכנים", sub: "אפליקציות מידע בתחום החומ\"ס", topic: "אפליקציית חומ\"ס לטבלט לפיד", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9420"},
+            {domain: "חומרים מסוכנים", sub: "אפליקציות מידע בתחום החומ\"ס", topic: "אפליקציית ERG", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9422"},
+            {domain: "חומרים מסוכנים", sub: "אפליקציות מידע בתחום החומ\"ס", topic: "מבחן ידע בנושא אפליקציית חומ\"ס", type: "מבחן ידע דיגיטלי", link: "https://forms.gle/Df4XuWDAVHyhinZs5"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מבוא לגזים דליקים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=484"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מענה לאירוע גז טבעי בתחבורה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=481"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מענה לאירוע גז טבעי במתקן נייח", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=480"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מענה לאירוע גזים דליקים בסביבת מגורים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=479"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מענה לאירוע גפ\"מ בתחבורה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=485"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מענה לאירוע מימן בתחבורה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/folder/view.php?id=8983"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "תובנות ולקחים מאירועי גזים דליקים בעולם", type: "כרטיס מידע דיגיטלי", link: "https://fireup.102.gov.il/mod/folder/view.php?id=3822"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מבחן ידע בנושא גזים דליקים", type: "מבחן ידע דיגיטלי", link: "https://docs.google.com/forms/d/e/1FAIpQLSdDAuj4JbzCHjWKt0JKppLM9szHvWrpxKretTurFyhXrYJkpA/viewform"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מבחן יעילות הקירור", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/733/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20-%20%D7%9E%D7%91%D7%97%D7%9F%20%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA%20%D7%94%D7%A7%D7%A8%D7%95%D7%A8.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מניעת אווירה נפיצה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/733/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20-%20%D7%9E%D7%A0%D7%99%D7%A2%D7%AA%20%D7%90%D7%95%D7%95%D7%99%D7%A8%D7%94%20%D7%A0%D7%A4%D7%99%D7%A6%D7%94.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מניעת אירוע BLEVE", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/733/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20-%20%D7%9E%D7%A0%D7%99%D7%A2%D7%AA%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%A4%D7%90%D7%9E%D7%A0%D7%A8.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "מבוא לחומרי הדברה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/24157/mod_folder/content/0/%D7%94%D7%93%D7%91%D7%A8%D7%94%201%20-%20%D7%97%D7%95%D7%9E%D7%A8%D7%99%20%D7%94%D7%93%D7%91%D7%A8%D7%94.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "גזים דליקים", topic: "המענה לאירוע הדברה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/24157/mod_folder/content/0/%E2%80%8F%E2%80%8F%D7%94%D7%93%D7%91%D7%A8%D7%94%202%20-%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D%20%D7%91%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA%20%D7%97%D7%95%D7%9E%D7%A8%D7%99%20%D7%94%D7%93%D7%91%D7%A8%D7%94.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "פחמן חד חמצני", topic: "המענה לאירוע הרעלת פחמן חד חמצני", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=3467"},
+            {domain: "חומרים מסוכנים", sub: "פחמן חד חמצני", topic: "כרטיס דיגיטלי בנושא הרעלת פחמן חד חמצני", type: "כרטיס מידע דיגיטלי", link: "https://fireup.102.gov.il/mod/resource/view.php?id=3417"},
+            {domain: "חומרים מסוכנים", sub: "טיפול באירוע חומ\"ס", topic: "מענה באירוע חומ\"ס לפי עקרונות מנחים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8984"},
+            {domain: "חומרים מסוכנים", sub: "טיפול באירוע חומ\"ס", topic: "בטיחות באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8985"},
+            {domain: "חומרים מסוכנים", sub: "טיפול באירוע חומ\"ס", topic: "בעלי תפקידים באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=8986"},
+            {domain: "חומרים מסוכנים", sub: "טיפול באירוע חומ\"ס", topic: "סריקה לחילוץ ואיתור לכודים באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=7278"},
+            {domain: "חומרים מסוכנים", sub: "טיפול באירוע חומ\"ס", topic: "פעולות ייצוב מצב באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=1077"},
+            {domain: "חומרים מסוכנים", sub: "חליפת התערבות מהירה", topic: "השימוש בחליפת התערבות מהירה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/resource/view.php?id=10572"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מבוא לטב\"ק", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מענה לאירוע טב\"ק כימי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/21111/mod_folder/content/0/%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%98%D7%91%D7%A7.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מענה לאירוע טב\"ק ביולוגי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/21111/mod_folder/content/0/%D7%9E%D7%A2%D7%A0%D7%94%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%98%D7%91%D7%A7%20%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מענה לאירוע טב\"ק רדיולוגי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/21111/mod_folder/content/0/%D7%9E%D7%A2%D7%A0%D7%94%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%98%D7%91%D7%A7%20%D7%A8%D7%93%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מענה לאירוע משלוח אקספרס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/21111/mod_folder/content/0/%D7%9E%D7%A2%D7%A0%D7%94%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%98%D7%91%D7%A7%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%20%D7%90%D7%A7%D7%A1%D7%A4%D7%A8%D7%A1.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "מבחן ידע דיגיטלי בנושא טב\"ק", type: "מבחן ידע דיגיטלי", link: "https://docs.google.com/forms/d/e/1FAIpQLSdEYRBHJAtUcEYBFFaiwsnkqcqn8AYX8PH4OMSGc6iCnsGRhw/viewform"},
+            {domain: "חומרים מסוכנים", sub: "טב\"ק", topic: "כרטיס דיגיטלי בנושא משלוח אקספרס", type: "כרטיס מידע דיגיטלי", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9534"}, 
+            {domain: "חומרים מסוכנים", sub: "הע\"ס", topic: "ביצוע הע\"ס למתקני חומ\"ס בעת מלחמה", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=6621"},
+            {domain: "חומרים מסוכנים", sub: "חומר קורן", topic: "המענה באירוע במעורבות חומר קורן", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=10295"},
+            {domain: "חומרים מסוכנים", sub: "חומר קורן", topic: "שימוש במד קרינה צוותי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=10296"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "מבוא לנוזלים דליקים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=2886"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "המענה באירוע נוזלים דליקים בשינוע", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=2888"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "המענה באירוע נוזלים דליקים בחוות מכלים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=2887"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "המענה באירוע נוזלים דליקים בתחנות תדלוק", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=2889"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "כיבוי שפך בוער של נוזל דליק", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/12730/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20-%20%D7%9B%D7%99%D7%91%D7%95%D7%99%20%D7%A9%D7%A4%D7%9A%20%D7%91%D7%95%D7%A2%D7%A8%20%D7%A9%D7%9C%20%D7%A0%D7%95%D7%96%D7%9C%20%D7%93%D7%9C%D7%99%D7%A7.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "שפך נוזל דליק שאינו בוער", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/12730/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20-%20%D7%A9%D7%A4%D7%9A%20%D7%A0%D7%95%D7%96%D7%9C%20%D7%93%D7%9C%D7%99%D7%A7%20%20%D7%A9%D7%90%D7%99%D7%A0%D7%95%20%D7%91%D7%95%D7%A2%D7%A8.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "יעילות הקירור", type: "חידון ידע", link: "https://fireup.102.gov.il/pluginfile.php/12730/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA%20%D7%94%D7%A7%D7%99%D7%A8%D7%95%D7%A8%20-%20%D7%A8%D7%A2%D7%A0%D7%95%D7%9F.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "מניעת אירוע BOILOVER", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/12730/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA%20BOILOVER.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "מניעת אירוע HIT", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/12730/mod_folder/content/0/%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%9E%D7%A0%D7%99%D7%A2%D7%AA%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20HIT.ppsx"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "לומדת נוזלים דליקים", type: "לומדה דיגיטלית", link: "https://fireup.102.gov.il/mod/scorm/view.php?id=8236"},
+            {domain: "חומרים מסוכנים", sub: "נוזלים דליקים", topic: "מבחן ידע בנושא נוזלים דליקים", type: "מבחן ידע דיגיטלי", link: "https://fireup.102.gov.il/mod/url/view.php?id=3835"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "מטאורולוגיה באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/7848/mod_folder/content/0/%D7%9E%D7%98%D7%90%D7%95%D7%A8%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "מקורות מידע באירוע חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/7848/mod_folder/content/0/%D7%9E%D7%A7%D7%95%D7%A8%D7%95%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%91%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%97%D7%95%D7%9E%D7%A1.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "נוהל ושיטות ניטור", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/7848/mod_folder/content/0/%D7%A0%D7%95%D7%94%D7%9C%20%D7%95%D7%A9%D7%99%D7%98%D7%95%D7%AA%20%D7%A0%D7%99%D7%98%D7%95%D7%A8.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "ערכי סיכון", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/7848/mod_folder/content/0/%D7%A2%D7%A8%D7%9B%D7%99%20%D7%A1%D7%99%D7%9B%D7%95%D7%9F.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "תכונות פיסיקליות ומצבי צבירה של חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/7848/mod_folder/content/0/%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%9C%D7%99%D7%95%D7%AA%20%D7%95%D7%9E%D7%A6%D7%91%D7%99%20%D7%A6%D7%91%D7%99%D7%A8%D7%94.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "גלאי 4 גזים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/resource/view.php?id=10175"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "מכשירי ניטור (1-13)", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/folder/view.php?id=3819"},
+            {domain: "חומרים מסוכנים", sub: "ניטור", topic: "רטיות RDSL", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/folder/view.php?id=3819"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "ערכת אטימה וואקום", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/30791/mod_folder/content/0/%E2%80%8F%E2%80%8F%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%91%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%98%D7%99%D7%9E%D7%94%20%D7%91%D7%95%D7%95%D7%90%D7%A7%D7%95%D7%9D.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "ערכת אטימה מגנטית", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/pluginfile.php/23905/mod_folder/content/0/%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%91%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%98%D7%99%D7%9E%D7%94%20%D7%9E%D7%92%D7%A0%D7%98%D7%99%D7%AA.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "ציוד ואמצעים לטיפול במוקד חומ\"ס", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=4808"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "שואב כימיקלים ומוצקים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: "https://fireup.102.gov.il/mod/resource/view.php?id=10834"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "מקלחת שטיפה", type: "סרטון הדרכה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=9932"},
+            {domain: "חומרים מסוכנים", sub: "ציוד חומ\"ס", topic: "מפוח מוגן נפיצות", type: "מארז הדרכה (קפסולת למידה + סרטון הדרכה)", link: "https://fireup.102.gov.il/pluginfile.php/34952/mod_folder/content/0/%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%91%D7%9E%D7%A4%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%95%D7%A8%D7%95%D7%A8%20%D7%97%D7%9C%D7%9C%20%D7%9E%D7%95%D7%A7%D7%A3.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "רכב חשמלי והיברידי", topic: "מענה לאירוע במעורבות רכבים חשמלים והיברידיים", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/18145/mod_folder/content/0/%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%A2%D7%A7%D7%A8%D7%95%D7%A0%D7%95%D7%AA%20%D7%94%D7%9E%D7%A2%D7%A0%D7%94%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%91%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA%20%D7%A8%D7%9B%D7%91%D7%99%D7%9D%20%D7%97%D7%A9%D7%9E%D7%9C%D7%99%D7%99%D7%9D%20%D7%95%D7%94%D7%99%D7%91%D7%A8%D7%99%D7%93%D7%99%D7%9D.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "רכב חשמלי והיברידי", topic: "המענה באירוע במעורבות אוטובוס חשמלי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/18145/mod_folder/content/0/%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%94%D7%9E%D7%A2%D7%A0%D7%94%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%91%D7%9E%D7%A2%D7%95%D7%A8%D7%91%D7%95%D7%AA%20%D7%91%D7%90%D7%95%D7%98%D7%95%D7%91%D7%95%D7%A1%20%D7%97%D7%A9%D7%9E%D7%9C%D7%99.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "רכב חשמלי והיברידי", topic: "שימוש בשמיכת כיבוי בעת שריפת רכב חשמלי", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/18145/mod_folder/content/0/%D7%A7%D7%A4%D7%A1%D7%95%D7%9C%D7%AA%20%D7%9C%D7%9E%D7%99%D7%93%D7%94%20-%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%91%D7%A9%D7%9E%D7%99%D7%9B%D7%AA%20%D7%9B%D7%99%D7%91%D7%95%D7%99%20%D7%91%D7%A2%D7%AA%20%D7%A9%D7%A8%D7%99%D7%A4%D7%AA%20%D7%A8%D7%9B%D7%91.pptx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "רכב חשמלי והיברידי", topic: "שימוש באפליקציית EURO RESCUE בטבלט לפיד", type: "קפסולת למידה", link: "https://fireup.102.gov.il/pluginfile.php/18145/mod_folder/content/0/%D7%A9%D7%99%D7%9E%D7%95%D7%A9%20%D7%91%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20EURO%20RESCUE%20%D7%91%D7%98%D7%91%D7%9C%D7%98%20%D7%9C%D7%A4%D7%99%D7%93.ppsx?forcedownload=1"},
+            {domain: "חומרים מסוכנים", sub: "רכב חשמלי והיברידי", topic: "כרטיס מידע דיגיטלי בנושא עקרונות המענה בשריפת רכב חשמלי/היברידי", type: "כרטיס מידע דיגיטלי", link: "https://fireup.102.gov.il/mod/folder/view.php?id=3823"},
+            {domain: "חומרים מסוכנים", sub: "חומרים נפיצים", topic: "לקחים ותובנות מאירוע נפיצים", type: "קפסולת למידה", link: "https://fireup.102.gov.il/mod/resource/view.php?id=2488"},
+            {domain: "כיבוי אורבאני", sub: "מערכת פוטו וולטאי", topic: "מענה באירוע שריפה במתקן פוטו וולטאי", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "שמירת כשירות מעגל הביניים", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "שמירת כשירות מעגל פנימי – חלק א'", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "שמירת כשירות מעגל פנימי – חלק ב'", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "שמירת כשירות רבי קומות מעגל חיצוני פיקוד", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "פיקוד ושליטה ברבי קומות", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "עקרונות מענה ללוחמה באש וחילוץ ברבי קומות", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "אתגרים ומשמעויות ברבי קומות", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רבי קומות", topic: "מערכות הגנה מאש ברבי קומות", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "פריסת מים לגובה", topic: "תרגולת פריסת מים לגובה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "קצפי כיבוי", topic: "מבוא לקצפי כיבוי ותרגולות שימוש בקצפים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "אש בחלל סגור", topic: "תופעות פיסיקליות בהתפשטות האש", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "אש בחלל סגור", topic: "הגורמים המשפיעים על התפתחות האש", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "אש בחלל סגור", topic: "התהליך הכימי פיסיקלי של הבעירה", type: "לומדה דיגיטלית", link: ""},
+            {domain: "כיבוי אורבאני", sub: "אש בחלל סגור", topic: "טכניקות כיבוי נוהל דלת וקירור גזים", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "אש בחלל סגור", topic: "טקטיקות כיבוי", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "משאבי מים", topic: "ניהול משאבי מים", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "משאבי מים", topic: "משאבות ברכבי כיבוי", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב סער עירוני", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב מפקד משמרת", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב נשר", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב נץ", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב חץ", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי אורבאני", sub: "רכבי כיבוי", topic: "רכב לוויתן", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "הגנה על יישובים", topic: "גורמים משפיעים על התפתחות השריפה", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "הגנה על יישובים", topic: "טקטיקות כיבוי", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "הגנה על יישובים", topic: "פו\"ש", type: "קפסולת למידה", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "הגנה על יישובים", topic: "הגנה על יישובים בעת שריפה בשטחים פתוחים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "תרגולות", topic: "שריפה יזומה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "תרגולות", topic: "אש נגדית", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "כיבוי בשטחים פתוחים", sub: "תרגולות", topic: "שימוש במבער", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "סריקה וחילוץ ממבנה", topic: "חילוץ לכודים ממבנה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "סריקה וחילוץ", sub: "סריקה וחילוץ ממבנה", topic: "שלבי תהליך הסריקה במבנה", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "סריקה וחילוץ ממבנה", topic: "בטיחות בסריקה ובחילוץ לכודים ממבנה", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "תאונות דרכים", topic: "מבוא לחילוץ לכודים", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "תאונות דרכים", topic: "גיבוי תמונת מצב והערכת מצב", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "חילוץ מהרס", topic: "חילוץ לכודים מהרס", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "סריקה וחילוץ", sub: "הצפות אורבאניות", topic: "חילוץ מהצפות אורבאניות לתחנות ללא יל\"מ", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "חילוץ מבור", topic: "חילוץ מבור עד 8 מ'", type: "קפסולת למידה", link: ""},
+            {domain: "סריקה וחילוץ", sub: "חילוץ ממעליות", topic: "חילוץ לכודים ממעלית", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "סריקה וחילוץ", sub: "חילוצים מיוחדים", topic: "חילוצים מיוחדים המצריכים יל\"מ", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "כניסה לתפקיד", topic: "מפקד משמרת", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "אחים לאש - מתווה למפקד", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "אחים לאש - מערך מבצעי לוחם", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "אחים לאש - מערך מטה תומך לחימה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "אחים לאש – מבצעי", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "אחים לאש – מטה", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "הרפורמה בכבאות - מערך הלוחם", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "הרפורמה בכבאות –מערך מטה תומך לחימה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "מערך מבצעי לוחם – תפיסת תפקיד", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "מורשת קרב", topic: "מערך מטה – תפיסת תפקיד", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "כלים להגברת מחויבות של לוחמים במצב חירום", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "כלים להגברת תחושת השליטה של לוחמים", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "איך לקיים מפגש לוחמים במלחמת חרבות הברזל", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "איך לעבור לשגרת מלחמה", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "התמודדות עם כעס ורגשות שליליים", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "ניהול זמן בחירום", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "עקרונות שיחה אישית עם לוחם אש בזמן חירום", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "הכרת תודה והוקרה", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "מודל GROUNDING – מנהיגות בחירום", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "מנהיגות אותנטית", type: "", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "כב\"ה – מנהיגות בחירום – מודל קמ\"צ", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "מודל הדאגה וההשפעה", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "איגרת הנציב", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "איך אני יכול לתרום לחוסן", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "תקשורת פרואקטיבית ואמפתיה", type: "קפסולת למידה", link: ""},
+            {domain: "חינוך ומורשת", sub: "ניהול ומנהיגות בחירום", topic: "מיפוי אתגרי המנהיגות בעת הנוכחית", type: "קפסולת למידה", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "תפיסת תפקיד ארגונית", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "תפיסת תפקיד קצין המטה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "מסמכי המטה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "זיהוי הבעיה ולימודה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "קביעת שיטת העמ\"ט", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "גיבוש קריטריונים מדדים לבחירה", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "אבחון וניתוח מצב קיים", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "עיצוב דפ\"אות ובחירת הדפ\"ן", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "עבודת המטה", sub: "קציני מטה", topic: "שגרת מטה במחוז", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "הדרכות חוץ", sub: "הדרכות למגיבים הראשונים", topic: "הדרכה למגיבים הראשונים וצה\"ל", type: "מארז הדרכה (מדריך למפקד המשמרת + קפסולת למידה)", link: ""},
+            {domain: "הדרכות חוץ", sub: "תרגולת", topic: "שימוש בסימולטור גז נייד", type: "סרטון הדרכה", link: ""}
+        ];
+
+        // UI Management
+        const cardsContainer = document.getElementById('cardsContainer');
+        const displayCount = document.getElementById('display-count');
+        const totalCount = document.getElementById('total-count');
+        const searchInput = document.getElementById('searchInput');
+        const domainFilter = document.getElementById('domainFilter');
+        const typeFilter = document.getElementById('typeFilter');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        // Chart instances
+        let charts = {};
+
+        // Extract unique domains and types for filters
+        function initFilters() {
+            const domains = [...new Set(rawData.map(item => item.domain))].sort();
+            const types = [...new Set(rawData.map(item => item.type))].sort();
+
+            domains.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+                opt.textContent = d;
+                domainFilter.appendChild(opt);
+            });
+            types.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                typeFilter.appendChild(opt);
+            });
+        }
+
+     // Render Stories (Feature 1) - מעודכן עם קישורים ידניים
+function renderStories() {
+    const storiesContainer = document.getElementById('storiesContainer');
+    storiesContainer.innerHTML = ''; // ניקוי תוכן קיים
+
+    // כאן אתה עורך את הסטוריז! 
+    // הוסף או מחק שורות לפי הצורך.
+    const myStories = [
+        { 
+            title: "סרטון חדש", 
+            icon: "fa-video", 
+            color: "#d32f2f", // צבע אדום
+            link: "https://www.youtube.com/watch?v=YOUR_VIDEO_LINK" 
+        },
+        { 
+            title: "נוהל חירום", 
+            icon: "fa-file-pdf", 
+            color: "#ff6f00", // צבע כתום
+            link: "https://www.gov.il/he/departments/topics/fire-safety/govil-landing-page" 
+        },
+        { 
+            title: "מצגת שבועית", 
+            icon: "fa-person-chalkboard", 
+            color: "#2e7d32", // צבע ירוק
+            link: "https://fireup.102.gov.il/" 
+        },
+        { 
+            title: "חידון ידע", 
+            icon: "fa-trophy", 
+            color: "#1976d2", // צבע כחול
+            link: "https://forms.google.com/..." 
+        },
+        { 
+            title: "עדכוני מפקד", 
+            icon: "fa-bullhorn", 
+            color: "#7b1fa2", // צבע סגול
+            link: "#" // סולמית משאירה את המשתמש באותו עמוד
+        }
+    ];
+    
+    myStories.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'story-item';
+        
+        // הגדרת הפעולה בלחיצה: פתיחת הקישור בחלון חדש
+        div.onclick = () => {
+            if(item.link && item.link !== '#') {
+                window.open(item.link, '_blank');
+            } else {
+                alert('טרם הוזן קישור לסטורי זה');
+            }
+        };
+
+        div.innerHTML = `
+            <div class="story-circle new" style="background: linear-gradient(45deg, ${item.color}, #f09433);">
+                <div class="story-img-holder">
+                    <i class="fa-solid ${item.icon}" style="color: ${item.color}"></i>
+                </div>
+            </div>
+            <span class="story-title">${item.title}</span>
+        `;
+        storiesContainer.appendChild(div);
+    });
+}
+        // Render cards to UI (Updated for Feature 3 & 4: Flip Cards + Gamification)
+        function renderCards(data) {
+            cardsContainer.innerHTML = '';
+            displayCount.textContent = data.length;
+
+            data.forEach(item => {
+                const cardScene = document.createElement('div');
+                cardScene.className = 'item-card-scene';
+
+                // Determine icon based on type
+                let icon = 'fa-file-lines';
+                if (item.type.includes('מארז')) icon = 'fa-box-archive';
+                if (item.type.includes('קפסול')) icon = 'fa-bolt';
+                if (item.type.includes('סרטון')) icon = 'fa-video';
+                if (item.type.includes('מבחן') || item.type.includes('חידון')) icon = 'fa-clipboard-question';
+
+                // Random popularity for gamification demo
+                const views = Math.floor(Math.random() * 500) + 50;
+
+                // Link logic
+                const hasLink = item.link && item.link.trim().length > 0;
+                const linkElement = hasLink ? 
+                    `<a href="${item.link}" target="_blank" class="card-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> פתח עזר הדרכה
+                     </a>` : 
+                    `<div style="font-size: 0.8rem; color: #aaa; text-align: center; font-style: italic; padding: 10px; border: 1px dashed #ddd; border-radius: 8px;">קישור טרם הוזן</div>`;
+
+                // Simplified Type logic for back card
+                const shortType = item.type.split(' ')[0] + '...';
+
+                cardScene.innerHTML = `
+                    <div class="item-card-inner">
+                        <div class="item-card-front">
+                            <i class="fa-regular fa-star card-favorite" onclick="event.stopPropagation(); this.classList.toggle('active'); this.classList.contains('active') ? this.classList.remove('fa-regular') : this.classList.add('fa-regular'); this.classList.contains('active') ? this.classList.add('fa-solid') : this.classList.remove('fa-solid');"></i>
+                            <div class="card-header">
+                                <span class="card-tag">${item.domain}</span>
+                            </div>
+                            <div class="card-subtag">${item.sub}</div>
+                            <h2 class="card-title">${item.topic}</h2>
+                            <div class="card-footer">
+                                <div class="card-type-row">
+                                    <i class="fa-solid ${icon}"></i>
+                                    <span>${item.type}</span>
+                                </div>
+                                <div class="card-heat">
+                                    <i class="fa-solid fa-fire"></i> ${views} צפיות
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item-card-back">
+                            <h3 style="margin-top:0; color:var(--text-main);">תקציר העזר</h3>
+                            <ul class="preview-list">
+                                <li>תחום: ${item.domain}</li>
+                                <li>סוג: ${shortType}</li>
+                                <li>זמינות: ${hasLink ? 'זמין לצפייה' : 'בקרוב'}</li>
+                            </ul>
+                            ${linkElement}
+                        </div>
+                    </div>
+                `;
+                cardsContainer.appendChild(cardScene);
+            });
+        }
+
+        // Filtering logic
+        function performFilter() {
+            const query = searchInput.value.toLowerCase();
+            const domain = domainFilter.value;
+            const type = typeFilter.value;
+
+            const filtered = rawData.filter(item => {
+                const matchesSearch = item.topic.toLowerCase().includes(query) ||
+                                     item.sub.toLowerCase().includes(query) || 
+                                     item.domain.toLowerCase().includes(query);
+                const matchesDomain = domain === "" || item.domain === domain;
+                const matchesType = type === "" || item.type === type;
+                return matchesSearch && matchesDomain && matchesType;
+            });
+
+            renderCards(filtered);
+        }
+
+        // Feature: Dark Mode Logic
+        function initTheme() {
+            const isDark = localStorage.getItem('kb_theme') === 'dark';
+            if (isDark) document.body.classList.add('dark-mode');
+            updateToggleBtn(isDark);
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+                localStorage.setItem('kb_theme', mode);
+                updateToggleBtn(mode === 'dark');
+                updateChartsTheme();
+            });
+        }
+
+        function updateToggleBtn(isDark) {
+            const icon = themeToggle.querySelector('i');
+            const span = themeToggle.querySelector('span');
+            if(isDark) {
+                icon.className = 'fa-solid fa-sun';
+                span.textContent = 'מצב יום';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                span.textContent = 'מצב לילה';
+            }
+        }
+
+        // Update Charts Text Color on Theme Change
+        function updateChartsTheme() {
+            const textColor = document.body.classList.contains('dark-mode') ? '#e0e0e0' : '#666';
+            ['domainChart', 'typeChart', 'topTopicsChart'].forEach(id => {
+                const chart = Chart.getChart(id); 
+                if (chart) {
+                    chart.options.plugins.legend.labels.color = textColor;
+                    chart.options.scales.x && (chart.options.scales.x.ticks.color = textColor);
+                    chart.options.scales.y && (chart.options.scales.y.ticks.color = textColor);
+                    chart.update();
+                }
+            });
+        }
+
+        // Analytics - Charts
+        function initCharts() {
+            const textColor = document.body.classList.contains('dark-mode') ? '#e0e0e0' : '#666';
+
+            // Domain distribution
+            const domainCounts = {};
+            rawData.forEach(item => {
+                domainCounts[item.domain] = (domainCounts[item.domain] || 0) + 1;
+            });
+            new Chart(document.getElementById('domainChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(domainCounts),
+                    datasets: [{
+                        data: Object.values(domainCounts),
+                        backgroundColor: ['#d32f2f', '#ff6f00', '#fbc02d', '#388e3c', '#0288d1', '#7b1fa2'],
+                        borderWidth: 2,
+                        borderColor: document.body.classList.contains('dark-mode') ? '#1e1e1e' : '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { position: 'right', labels: { font: { family: 'Heebo' }, color: textColor } } 
+                    }
+                }
+            });
+
+            // Type distribution
+            const typeCounts = {};
+            rawData.forEach(item => {
+                let simplifiedType = "אחר";
+                if (item.type.includes('מארז')) simplifiedType = "מארז הדרכה";
+                else if (item.type.includes('קפסול')) simplifiedType = "קפסולת למידה";
+                else if (item.type.includes('מבחן') || item.type.includes('חידון')) simplifiedType = "מבחנים/חידונים";
+                else if (item.type.includes('סרטון')) simplifiedType = "סרטונים";
+                
+                typeCounts[simplifiedType] = (typeCounts[simplifiedType] || 0) + 1;
+            });
+            new Chart(document.getElementById('typeChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(typeCounts),
+                    datasets: [{
+                        label: 'כמות עזרים',
+                        data: Object.values(typeCounts),
+                        backgroundColor: '#d32f2f',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { beginAtZero: true, ticks: { color: textColor } },
+                        x: { ticks: { color: textColor } }
+                    }
+                }
+            });
+
+            // Top Topics
+            const subCounts = {};
+            rawData.forEach(item => {
+                subCounts[item.sub] = (subCounts[item.sub] || 0) + 1;
+            });
+            const sortedSubs = Object.entries(subCounts)
+                .sort((a,b) => b[1] - a[1])
+                .slice(0, 5);
+            new Chart(document.getElementById('topTopicsChart'), {
+                type: 'bar',
+                data: {
+                    labels: sortedSubs.map(x => x[0]),
+                    datasets: [{
+                        label: 'כמות נושאים',
+                        data: sortedSubs.map(x => x[1]),
+                        backgroundColor: '#ff6f00',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { ticks: { color: textColor } },
+                        x: { ticks: { color: textColor } }
+                    }
+                }
+            });
+        }
+
+        // Initialize Everything
+        window.addEventListener('DOMContentLoaded', () => {
+            initFilters();
+            renderStories(); // New
+            initTheme(); // New
+            renderCards(rawData);
+            totalCount.textContent = rawData.length;
+            initCharts();
+
+            // Event Listeners
+            searchInput.addEventListener('input', performFilter);
+            domainFilter.addEventListener('change', performFilter);
+            typeFilter.addEventListener('change', performFilter);
+        });
+    </script>
+</body>
+</html>
